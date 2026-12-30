@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b72">
+<title>Teacher Suvidha | UP Mutual Transfer</title>
+<style>
+:root{--blue:#123b72;--blue2:#1e5aa6;--bg:#f3f6fb;--ink:#17243a;--muted:#63718a;--line:#dce4ef;--green:#147a52}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(135deg,#102f5c,#2369ad);color:white;padding:28px 18px 34px}
+.wrap{max-width:920px;margin:auto}.brand{font-size:13px;letter-spacing:.08em;font-weight:700;opacity:.85}.hero h1{font-size:clamp(27px,5vw,42px);margin:10px 0 6px}.hero p{margin:0;max-width:650px;line-height:1.6;color:#e6efff}
+.pill{display:inline-block;margin-top:16px;border:1px solid #ffffff66;border-radius:30px;padding:6px 12px;font-size:13px}
+main{max-width:920px;margin:-17px auto 40px;padding:0 14px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 8px 24px #17365d0b}
+h2{font-size:20px;margin:0 0 6px}.sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:14px;font-weight:650}
+input,select{width:100%;padding:12px;border:1px solid #cbd6e5;border-radius:9px;background:white;color:var(--ink);font:inherit;font-size:15px}
+input:focus,select:focus{outline:2px solid #8db9ee;border-color:var(--blue2)}
+button{border:0;border-radius:10px;background:var(--blue2);color:white;font:inherit;font-weight:700;padding:12px 18px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.note{font-size:12px;color:var(--muted);line-height:1.55}.status{padding:11px 13px;border-radius:9px;margin-top:14px;font-size:14px;display:none}.status.ok{display:block;background:#e9f7f0;color:#125c3e}.status.err{display:block;background:#fff0ef;color:#9b2922}
+.results{display:grid;gap:10px}.match{border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:13px}.match strong{display:block;margin-bottom:5px}.route{font-weight:700;color:var(--blue2)}.tag{display:inline-block;background:#edf3fb;color:#294a75;padding:4px 8px;border-radius:20px;font-size:12px;margin:7px 5px 0 0}
+.empty{color:var(--muted);background:#f7f9fc;padding:14px;border-radius:10px;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px 18px 30px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.panel{padding:16px}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap hero">
+<div class="brand">TEACHER SUVIDHA · UTTAR PRADESH</div>
+<h1>शिक्षक म्यूचुअल ट्रांसफर सहायता</h1>
+<p>अपना वर्तमान जिला और इच्छित जिला दर्ज करें। समान विषय और शिक्षक श्रेणी के ऐसे शिक्षक खोजें जो आपके जिले में आना चाहते हैं।</p>
+<span class="pill">प्राथमिक एवं उच्च प्राथमिक शिक्षक</span>
+</div></header>
+<main>
+<section class="panel">
+<h2>शिक्षक की जानकारी दर्ज करें</h2>
+<p class="sub">यहाँ केवल स्थानांतरण मिलान के लिए जरूरी जानकारी भरें। मोबाइल नंबर, आधार नंबर या कोई गोपनीय जानकारी न डालें।</p>
+<form id="teacherForm">
+<div class="grid">
+<div class="field"><label for="cadre">शिक्षक श्रेणी *</label><select id="cadre" required><option value="">श्रेणी चुनें</option><option>प्राथमिक (कक्षा 1-5)</option><option>उच्च प्राथमिक (कक्षा 6-8)</option></select></div>
+<div class="field"><label for="subject">विषय *</label><select id="subject" required><option value="">विषय चुनें</option><option>हिंदी</option><option>अंग्रेजी</option><option>गणित</option><option>विज्ञान</option><option>सामाजिक विज्ञान</option><option>संस्कृत</option><option>पर्यावरण अध्ययन</option><option>सामान्य</option><option>अन्य</option></select></div>
+<div class="field"><label for="current">वर्तमान जिला *</label><select id="current" required><option value="">वर्तमान जिला चुनें</option></select></div>
+<div class="field"><label for="desired">इच्छित जिला *</label><select id="desired" required><option value="">इच्छित जिला चुनें</option></select></div>
+<div class="field full"><label><input id="consent" type="checkbox" required style="width:auto;margin-right:8px">मैं पुष्टि करता/करती हूँ कि दी गई जानकारी सही है और इसे म्यूचुअल ट्रांसफर मिलान के लिए साझा करने की सहमति देता/देती हूँ।</label></div>
+</div>
+<div class="actions"><button id="submitBtn" type="submit">जानकारी जमा करें</button><span class="note">जमा करने के बाद आपकी एंट्री मैच खोज में शामिल होगी।</span></div>
+<div id="formStatus" class="status" role="status"></div>
+</form>
+</section>
+<section class="panel">
+<h2>म्यूचुअल ट्रांसफर साथी खोजें</h2>
+<p class="sub">वर्तमान जिला और इच्छित जिला चुनकर उल्टी दिशा में आवेदन करने वाले शिक्षक खोजें।</p>
+<div class="grid">
+<div class="field"><label for="searchCurrent">आपका वर्तमान जिला</label><select id="searchCurrent"><option value="">जिला चुनें</option></select></div>
+<div class="field"><label for="searchDesired">आपका इच्छित जिला</label><select id="searchDesired"><option value="">जिला चुनें</option></select></div>
+<div class="field"><label for="searchCadre">शिक्षक श्रेणी</label><select id="searchCadre"><option value="">दोनों श्रेणियाँ</option><option>प्राथमिक (कक्षा 1-5)</option><option>उच्च प्राथमिक (कक्षा 6-8)</option></select></div>
+<div class="field"><label for="searchSubject">विषय</label><select id="searchSubject"><option value="">सभी विषय</option><option>हिंदी</option><option>अंग्रेजी</option><option>गणित</option><option>विज्ञान</option><option>सामाजिक विज्ञान</option><option>संस्कृत</option><option>पर्यावरण अध्ययन</option><option>सामान्य</option><option>अन्य</option></select></div>
+</div>
+<div class="actions"><button id="searchBtn" type="button">म्यूचुअल मैच खोजें</button></div>
+<div id="searchStatus" class="status" role="status"></div>
+<div id="results" class="results" style="margin-top:14px"><div class="empty">खोज के लिए ऊपर जिले चुनें।</div></div>
+</section>
+<section class="panel">
+<h2>जरूरी सूचना</h2>
+<p class="sub" style="margin-bottom:0">यह पोर्टल शिक्षकों को संभावित पारस्परिक मिलान खोजने में सहायता देने के लिए है। यहाँ दिखने वाला मैच सरकारी स्वीकृति या स्थानांतरण की गारंटी नहीं है। आवेदन करने से पहले विभागीय नियमों और आधिकारिक आदेशों की पुष्टि स्वयं करें।</p>
+</section>
+</main>
+<footer>Teacher Suvidha · स्वतंत्र सहायता पोर्टल · सरकारी वेबसाइट नहीं</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* STEP: Supabase project URL और anon key नीचे भरें। */
+const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY";
+const districts = ["आगरा","अलीगढ़","अम्बेडकर नगर","अमेठी","अमरोहा","औरैया","अयोध्या","आजमगढ़","बागपत","बहराइच","बलिया","बलरामपुर","बांदा","बाराबंकी","बरेली","बस्ती","भदोही","बिजनौर","बदायूं","बुलंदशहर","चंदौली","चित्रकूट","देवरिया","एटा","इटावा","फर्रुखाबाद","फतेहपुर","फिरोजाबाद","गौतम बुद्ध नगर","गाजियाबाद","गाजीपुर","गोंडा","गोरखपुर","हमीरपुर","हापुड़","हरदोई","हाथरस","जालौन","जौनपुर","झांसी","कन्नौज","कानपुर देहात","कानपुर नगर","कासगंज","कौशाम्बी","कुशीनगर","लखीमपुर खीरी","ललितपुर","लखनऊ","महाराजगंज","महोबा","मैनपुरी","मथुरा","मऊ","मेरठ","मिर्जापुर","मुरादाबाद","मुजफ्फरनगर","पीलीभीत","प्रतापगढ़","प्रयागराज","रायबरेली","रामपुर","सहारनपुर","सम्भल","संत कबीर नगर","शाहजहांपुर","शामली","श्रावस्ती","सिद्धार्थनगर","सीतापुर","सोनभद्र","सुल्तानपुर","उन्नाव","वाराणसी"];
+const districtSelects = ["current","desired","searchCurrent","searchDesired"];
+districtSelects.forEach(id => {
+  const el=document.getElementById(id);
+  districts.forEach(d=>{const o=document.createElement("option");o.value=d;o.textContent=d;el.appendChild(o);});
+});
+const configured = !SUPABASE_URL.startsWith("PASTE_") && !SUPABASE_ANON_KEY.startsWith("PASTE_");
+const db = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+const form=document.getElementById("teacherForm");
+const formStatus=document.getElementById("formStatus");
+const searchStatus=document.getElementById("searchStatus");
+function status(el,msg,type){el.textContent=msg;el.className="status "+type;}
+function setupWarning(){
+ if(!db){status(formStatus,"वेबसाइट का डेटाबेस अभी सेट नहीं है। पहले README में दिए Supabase सेटअप के चरण पूरे करें।","err");}
+}
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!db){setupWarning();return;}
+ const current=document.getElementById("current").value, desired=document.getElementById("desired").value;
+ if(current===desired){status(formStatus,"वर्तमान और इच्छित जिला अलग-अलग चुनें।","err");return;}
+ const btn=document.getElementById("submitBtn");btn.disabled=true;
+ const row={cadre:document.getElementById("cadre").value,subject:document.getElementById("subject").value,current_district:current,desired_district:desired};
+ const {error}=await db.from("teacher_requests").insert(row);
+ btn.disabled=false;
+ if(error){status(formStatus,"जानकारी जमा नहीं हो सकी। कृपया दोबारा प्रयास करें। ("+error.message+")","err");}
+ else{status(formStatus,"आपकी जानकारी सफलतापूर्वक जमा हो गई। अब म्यूचुअल मैच खोज सकते हैं।","ok");form.reset();}
+});
+document.getElementById("searchBtn").addEventListener("click",async()=>{
+ if(!db){status(searchStatus,"डेटाबेस सेट नहीं है। README में दिए Supabase सेटअप के चरण पूरे करें।","err");return;}
+ const current=document.getElementById("searchCurrent").value, desired=document.getElementById("searchDesired").value;
+ const cadre=document.getElementById("searchCadre").value, subject=document.getElementById("searchSubject").value;
+ if(!current||!desired){status(searchStatus,"कृपया अपना वर्तमान और इच्छित जिला चुनें।","err");return;}
+ if(!cadre||!subject){status(searchStatus,"सटीक मैच के लिए शिक्षक श्रेणी और विषय भी चुनें।","err");return;}
+ if(current===desired){status(searchStatus,"वर्तमान और इच्छित जिला अलग-अलग होना चाहिए।","err");return;}
+ const btn=document.getElementById("searchBtn");btn.disabled=true;
+ let query=db.from("teacher_requests").select("cadre,subject,current_district,desired_district,created_at").eq("current_district",desired).eq("desired_district",current).order("created_at",{ascending:false}).limit(100);
+ if(cadre)query=query.eq("cadre",cadre);
+ if(subject)query=query.eq("subject",subject);
+ const {data,error}=await query;btn.disabled=false;
+ const out=document.getElementById("results");out.innerHTML="";
+ if(error){status(searchStatus,"मैच खोजने में समस्या आई: "+error.message,"err");return;}
+ status(searchStatus,data.length+" संभावित म्यूचुअल मैच मिले।","ok");
+ if(!data.length){out.innerHTML='<div class="empty">अभी इस संयोजन के लिए कोई मैच नहीं मिला। बाद में फिर खोजें।</div>';return;}
+ data.forEach((r,i)=>{
+  const card=document.createElement("div");card.className="match";
+  const title=document.createElement("strong");title.textContent="संभावित मैच "+(i+1);
+  const route=document.createElement("div");route.className="route";route.textContent=r.current_district+" → "+r.desired_district;
+  const tags=document.createElement("div");
+  [r.cadre,r.subject].forEach(t=>{const span=document.createElement("span");span.className="tag";span.textContent=t;tags.appendChild(span);});
+  card.append(title,route,tags);out.appendChild(card);
+ });
+});
+</script>
+</body></html>
